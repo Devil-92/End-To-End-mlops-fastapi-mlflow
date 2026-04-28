@@ -9,6 +9,16 @@ A production-style machine learning pipeline integrating:
 
 ---
 
+##  Tech Stack
+
+* FastAPI — High-performance API serving
+* MLflow — Experiment tracking & model management
+* Docker — Containerized environment
+* Docker Compose — Multi-service orchestration
+* scikit-learn — Model training
+
+---
+
 ## Features
 
 - REST API for inference  
@@ -22,24 +32,133 @@ A production-style machine learning pipeline integrating:
 
 Client → FastAPI → MLflow → Model
 
-## Demo
+##  Demo ( In Images Section )
 
-- API Docs: http://localhost:8000/docs  
-- MLflow UI: http://localhost:5000
+###  API (Swagger UI)
+
+---
+
+###  API Schemas
+
+---
+
+###  MLflow Tracking UI
+
+---
+
+###  Docker Container Execution
+
+---
+
 
 ##  Run Locally
 
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Devil-92/fastapi-ml.git
+cd fastapi-ml
+```
+
+---
+
+### 2. Start all services
+
 ```bash
 docker-compose up --build
+```
+
+---
+
+### 3. Access services
+
+* API Docs → http://localhost:8000/docs
+* MLflow UI → http://localhost:5000
+
+---
+
+##  API Usage
+
+### Endpoint
+
+```text
+POST /predict
+```
+
+### Request
+
+```json
+{
+  "features": [5]
+}
+```
+
+### Response
+
+```json
+{
+  "prediction": 10.0
+}
+```
+
+---
+
+##  Challenges & Solutions
+
+###  Dependency Conflicts
+
+* Issue: `numpy` / `scikit-learn` incompatible with Docker Python version
+* Fix: Use minimal dependency specification instead of strict version pinning
+
+---
+
+###  Docker Build Failures
+
+* Issue: `pip freeze` captured incompatible versions
+* Fix: Clean `requirements.txt` with only required libraries
+
+---
+
+###  MLflow Connectivity in Docker
+
+* Issue: `localhost` not accessible inside container
+* Fix: Use service name:
+
+```python
+mlflow.set_tracking_uri("http://mlflow:5000")
+```
+
+---
+
+##  Key Learnings
+
+* ML deployment requires **environment consistency**
+* Docker solves reproducibility issues
+* MLflow enables experiment tracking & versioning
+* FastAPI enables scalable inference APIs
+* Multi-container systems mimic real production setups
+
+---
+
+## 🚀Future Improvements
+
+* Model Registry (Staging → Production workflow)
+* CI/CD pipeline (GitHub Actions)
+* Cloud deployment (AWS / Render)
+* Monitoring & logging (Prometheus, Grafana)
+* Support for multimodal models (image + text)
+
+---
+
+##  Conclusion
+
+This project demonstrates a **complete ML system design**, covering:
+
+* Training
+* Tracking
+* Serving
+* Deployment
 
 
-- Swagger UI (`/docs`)
-<img width="1470" height="836" alt="image" src="https://github.com/user-attachments/assets/ba16a92f-6df1-4c39-853d-21fa271e64af" />
-<img width="1467" height="832" alt="image" src="https://github.com/user-attachments/assets/185e32a2-4c4d-4c4c-9eff-313c1a5029cc" />
 
-- Schemas
-<img width="1467" height="830" alt="image" src="https://github.com/user-attachments/assets/b19ef2c1-2bc6-4cd6-8f5d-17f4e47a6131" />
-
-- Docker Demo
-<img width="1280" height="832" alt="image" src="https://github.com/user-attachments/assets/4bdd2d96-39bc-4984-9904-063661e18221" />
 
