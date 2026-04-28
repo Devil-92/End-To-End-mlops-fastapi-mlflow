@@ -140,7 +140,7 @@ mlflow.set_tracking_uri("http://mlflow:5000")
 
 ---
 
-## 🚀Future Improvements
+## Future Improvements
 
 * Model Registry (Staging → Production workflow)
 * CI/CD pipeline (GitHub Actions)
