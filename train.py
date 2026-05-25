@@ -7,7 +7,6 @@ import numpy as np
 X = np.array([[1], [2], [3], [4]])
 y = np.array([2, 4, 6, 8])
 
-# start experiment
 with mlflow.start_run():
 
     model = LinearRegression()
